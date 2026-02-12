@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="card">
+    <div class="upload-section">
+      <label for="file-input" class="file-label">
+        <div class="upload-icon">📁</div>
+        <p class="upload-text">Kattints a fájl kiválasztásához</p>
+        <p class="upload-hint">vagy húzzd ide a fájlt</p>
+      </label>
+      <input
+        id="file-input"
+        type="file"
+        accept=".xlsx"
+        (change)="OnFileSelected($event)"
+        class="file-input"
+      >
+    </div>
+
+    <div *ngIf="file" class="file-info">
+      <p class="file-name">{{ file.name }}</p>
+      <p class="file-size">{{ (file.size / 1024).toFixed(2) }} KB</p>
+    </div>
+
+    <button
+      (click)="ConvertXlsx()"
+      [disabled]="!file"
+      class="convert-btn"
+    >
+      Konvertálás
+    </button>
+  </div>
+</div>
